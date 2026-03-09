@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the system, either an admin or a student.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "student"] }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "A new student registration request.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "level": { "type": "string" },
+        "schedule": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "level", "schedule", "status", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Academic progress report for a student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "description": "UID of the student" },
+        "studentName": { "type": "string" },
+        "gpa": { "type": "number" },
+        "attendance": { "type": "number", "description": "Percentage" },
+        "feedback": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "gpa", "attendance", "feedback", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Available English courses.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "string" },
+        "level": { "type": "string" }
+      },
+      "required": ["title", "description", "price", "level"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data"
+    },
+    "/registrations/{registrationId}": {
+      "schema": "Registration",
+      "description": "Student registration requests"
+    },
+    "/reports/{reportId}": {
+      "schema": "Report",
+      "description": "Student academic reports"
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Course catalog"
+    }
+  }
+}
